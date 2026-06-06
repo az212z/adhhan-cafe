@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أذهان كافيه · Adhhan Cafe — تبوك</title>
+<meta name="description" content="أذهان كافيه في تبوك — قهوة مختصة، حلويات منزلية، ومساحة هادئة تصفو فيها الأذهان. حي مروج الأمير، تبوك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{
+  --olive:#5e6a4b; --olive-d:#434d36; --olive-l:#7c8862;
+  --cream:#f5efe2; --cream-d:#ebe2cf; --paper:#faf6ec;
+  --ink:#2a2a22; --ink-soft:#5a584c;
+  --gold:#c2a567; --walnut:#7a5a3a;
+  --r:18px; --shadow:0 18px 50px -22px rgba(42,42,34,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;line-height:1.85}
+h1,h2,h3,.disp{font-family:'El Messiri',serif}
+.en{font-family:'Fraunces',serif;direction:ltr;unicode-bidi:isolate}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{position:relative}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;background:rgba(250,246,236,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(94,106,75,.14);transition:.3s}
+nav .brand{font-family:'El Messiri';font-weight:700;font-size:1.45rem;color:var(--olive-d);letter-spacing:1px}
+nav .brand small{display:block;font-family:'Fraunces';font-size:.6rem;letter-spacing:4px;color:var(--olive-l);font-style:italic;text-align:center}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{font-size:.98rem;color:var(--ink-soft);font-weight:500;position:relative;transition:.25s}
+nav ul a:hover{color:var(--olive-d)}
+nav ul a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:2px;background:var(--gold);transition:.3s}
+nav ul a:hover::after{width:100%}
+.burger{display:none;font-size:1.7rem;color:var(--olive-d);background:none;border:none;cursor:pointer}
+
+/* mobile overlay */
+.mnav{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,var(--olive-d),var(--olive));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  opacity:0;visibility:hidden;transform:scale(1.05);transition:.4s}
+.mnav.open{opacity:1;visibility:visible;transform:scale(1)}
+.mnav a{color:var(--cream);font-family:'El Messiri';font-size:1.7rem}
+.mnav .mclose{position:absolute;top:22px;left:22px;font-size:2rem;color:var(--cream);background:none;border:none}
+.mnav .deco{font-family:'Fraunces';font-style:italic;color:var(--gold);letter-spacing:6px;font-size:.8rem}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;transform:scale(1.08)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,rgba(40,46,30,.86) 0%,rgba(50,56,38,.6) 45%,rgba(40,46,30,.35) 100%)}
+.hero .wrap{position:relative;z-index:2;color:var(--cream);padding-top:90px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Fraunces';font-style:italic;letter-spacing:3px;
+  font-size:.82rem;color:var(--gold);border:1px solid rgba(194,165,103,.5);padding:7px 16px;border-radius:40px;margin-bottom:24px}
+.hero h1{font-size:clamp(3.4rem,11vw,7rem);line-height:.98;font-weight:700;text-shadow:0 8px 40px rgba(0,0,0,.4)}
+.hero h1 .sub{display:block;font-family:'Fraunces';font-style:italic;font-weight:400;font-size:clamp(1.1rem,3vw,1.9rem);letter-spacing:8px;color:var(--cream-d);margin-top:14px}
+.hero p.lead{max-width:540px;margin:26px 0 34px;font-size:1.12rem;color:#eee5d3;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:46px;font-family:'El Messiri';font-weight:600;font-size:1.02rem;cursor:pointer;transition:.28s;border:1.5px solid transparent}
+.btn-gold{background:var(--gold);color:#33301f}
+.btn-gold:hover{background:#d4bd86;transform:translateY(-3px)}
+.btn-ghost{border-color:rgba(245,239,226,.5);color:var(--cream)}
+.btn-ghost:hover{background:rgba(245,239,226,.12);transform:translateY(-3px)}
+.hero-meta{position:absolute;bottom:30px;left:0;right:0;z-index:2}
+.hero-meta .wrap{display:flex;flex-wrap:wrap;gap:26px;color:var(--cream);padding-top:0;align-items:center}
+.hero-meta .it{display:flex;align-items:center;gap:9px;font-size:.96rem;color:#e9e0cf}
+.hero-meta .it i{color:var(--gold);font-size:1.25rem}
+.hero-meta .star{font-weight:700;font-family:'El Messiri'}
+
+/* marquee */
+.marquee{background:var(--olive-d);color:var(--cream-d);padding:15px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:scroll 26s linear infinite;font-family:'El Messiri';font-size:1.08rem;letter-spacing:1px}
+.marquee .track span{margin:0 26px;opacity:.92}
+.marquee .track i{color:var(--gold);margin:0 6px;font-size:.7rem;vertical-align:middle}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* general section */
+.sec{padding:96px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 58px}
+.sec-head .kick{font-family:'Fraunces';font-style:italic;letter-spacing:4px;color:var(--olive-l);font-size:.9rem;text-transform:uppercase}
+.sec-head h2{font-size:clamp(2.1rem,5vw,3.2rem);color:var(--olive-d);margin:12px 0 16px;line-height:1.1}
+.sec-head p{color:var(--ink-soft);font-size:1.06rem}
+.divider{width:64px;height:2px;background:var(--gold);margin:18px auto;position:relative}
+.divider::before{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* story */
+.story{background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.story-txt h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--olive-d);line-height:1.15;margin-bottom:8px}
+.story-txt .kick{font-family:'Fraunces';font-style:italic;letter-spacing:4px;color:var(--olive-l);font-size:.9rem}
+.story-txt p{color:var(--ink-soft);margin-top:18px;font-size:1.07rem}
+.story-txt .sig{margin-top:26px;font-family:'El Messiri';color:var(--walnut);font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.story-imgs{position:relative;height:480px}
+.story-imgs img{position:absolute;border-radius:var(--r);box-shadow:var(--shadow);object-fit:cover}
+.story-imgs .a{width:62%;height:74%;top:0;right:0;z-index:2}
+.story-imgs .b{width:50%;height:56%;bottom:0;left:0;z-index:3;border:6px solid var(--cream)}
+.story-imgs .badge{position:absolute;z-index:4;bottom:18%;right:-10px;background:var(--olive-d);color:var(--cream);
+  border-radius:50%;width:118px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;box-shadow:var(--shadow);transform:rotate(-8deg)}
+.story-imgs .badge b{font-family:'El Messiri';font-size:1.7rem;line-height:1}
+.story-imgs .badge small{font-family:'Fraunces';font-style:italic;font-size:.62rem;letter-spacing:1px;margin-top:5px;color:var(--gold)}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.feat{background:var(--paper);border:1px solid rgba(94,106,75,.14);border-radius:var(--r);padding:34px 26px;text-align:center;transition:.3s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(194,165,103,.5)}
+.feat i{font-size:2.4rem;color:var(--olive);background:var(--cream);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px}
+.feat h3{color:var(--olive-d);font-size:1.32rem;margin-bottom:8px}
+.feat p{color:var(--ink-soft);font-size:.98rem}
+
+/* signature */
+.sig-sec{background:var(--olive-d);color:var(--cream)}
+.sig-sec .sec-head h2{color:var(--cream)}
+.sig-sec .sec-head .kick{color:var(--gold)}
+.sig-sec .sec-head p{color:#d8d0bd}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sig-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,239,226,.12);border-radius:var(--r);overflow:hidden;transition:.35s}
+.sig-card:hover{transform:translateY(-7px);box-shadow:0 26px 50px -20px rgba(0,0,0,.5)}
+.sig-card .ph{height:230px;overflow:hidden}
+.sig-card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.sig-card:hover .ph img{transform:scale(1.08)}
+.sig-card .bd{padding:22px 24px}
+.sig-card .bd h3{font-size:1.4rem;color:var(--cream);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sig-card .bd .pr{font-family:'Fraunces';color:var(--gold);font-size:1.05rem;white-space:nowrap}
+.sig-card .bd .en{display:block;font-size:.78rem;letter-spacing:2px;color:var(--olive-l);margin-top:2px}
+.sig-card .bd p{color:#cfc8b6;font-size:.95rem;margin-top:10px}
+
+/* menu */
+.menu-sec{background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:42px}
+.tab{font-family:'El Messiri';font-weight:600;font-size:1.02rem;padding:11px 26px;border-radius:40px;border:1.5px solid rgba(94,106,75,.3);
+  background:none;color:var(--olive-d);cursor:pointer;transition:.25s}
+.tab.active{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.panel{display:none;max-width:780px;margin:0 auto;animation:fade .5s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mrow{display:flex;align-items:baseline;gap:14px;padding:16px 6px;border-bottom:1px dashed rgba(94,106,75,.25)}
+.mrow .nm{font-family:'El Messiri';font-weight:600;font-size:1.18rem;color:var(--ink)}
+.mrow .nm .en{display:block;font-size:.74rem;letter-spacing:2px;color:var(--olive-l);font-weight:400;margin-top:1px}
+.mrow .dots{flex:1;border-bottom:2px dotted rgba(94,106,75,.3);transform:translateY(-5px)}
+.mrow .pr{font-family:'Fraunces';font-size:1.08rem;color:var(--walnut);white-space:nowrap;font-weight:500}
+.mrow .pr .two{color:var(--olive-l);font-size:.85rem;margin-right:4px}
+.menu-note{text-align:center;color:var(--ink-soft);font-size:.92rem;margin-top:30px}
+.menu-note .pill{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--cream);border-radius:40px;padding:10px 22px;margin-bottom:14px}
+.menu-note .pill span{font-family:'El Messiri';color:var(--olive-d);font-size:.92rem}
+
+/* gallery */
+.gal-sec{background:var(--cream)}
+.gal{columns:3;column-gap:16px}
+.gal img{width:100%;border-radius:14px;margin-bottom:16px;cursor:pointer;transition:.35s;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.gal img:hover{transform:scale(1.02);filter:brightness(1.05)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(28,30,22,.94);display:none;align-items:center;justify-content:center;padding:30px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:24px;left:28px;color:var(--cream);font-size:2.2rem;background:none;border:none;cursor:pointer}
+
+/* reviews */
+.rev-sec{background:var(--paper)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:var(--cream);border-radius:var(--r);padding:32px 28px;position:relative;border:1px solid rgba(94,106,75,.12)}
+.rev .q{font-family:'Fraunces';font-size:3.4rem;color:var(--gold);line-height:.6;height:30px}
+.rev .stars{color:var(--gold);font-size:1rem;margin:6px 0 14px;letter-spacing:2px}
+.rev p{color:var(--ink-soft);font-size:1.02rem}
+.rev .who{margin-top:18px;font-family:'El Messiri';font-weight:600;color:var(--olive-d);display:flex;align-items:center;gap:9px}
+.rev .who i{color:var(--olive-l)}
+
+/* visit */
+.visit{background:var(--olive-d);color:var(--cream)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.visit h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--cream);line-height:1.15}
+.visit .kick{font-family:'Fraunces';font-style:italic;letter-spacing:4px;color:var(--gold);font-size:.9rem}
+.vrow{display:flex;gap:16px;align-items:flex-start;margin-top:24px}
+.vrow i{font-size:1.5rem;color:var(--gold);margin-top:3px}
+.vrow b{font-family:'El Messiri';font-size:1.12rem;color:var(--cream);display:block}
+.vrow span{color:#d4ccba;font-size:.98rem}
+.visit-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.map-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:6px solid rgba(245,239,226,.08);height:420px}
+.map-card iframe{width:100%;height:100%;border:0;filter:saturate(.9)}
+
+/* footer */
+footer{background:#23291a;color:#cfc8b6;padding:60px 0 30px;text-align:center}
+footer .fbrand{font-family:'El Messiri';font-size:2.2rem;color:var(--cream);font-weight:700}
+footer .fbrand small{display:block;font-family:'Fraunces';font-style:italic;font-size:.7rem;letter-spacing:5px;color:var(--gold);margin-top:4px}
+footer .fsoc{display:flex;gap:16px;justify-content:center;margin:24px 0}
+footer .fsoc a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,239,226,.2);display:grid;place-items:center;font-size:1.3rem;color:var(--cream);transition:.3s}
+footer .fsoc a:hover{background:var(--gold);color:#23291a;border-color:var(--gold)}
+footer .fcopy{font-size:.85rem;color:#8b8a78;margin-top:18px;border-top:1px solid rgba(245,239,226,.1);padding-top:22px}
+footer .fcopy .en{font-style:italic}
+
+.rv{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .story-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .feats,.sig-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+  .story-imgs{height:400px}
+}
+@media(max-width:680px){
+  nav ul{display:none}.burger{display:block}
+  .sec{padding:70px 0}
+  .feats,.sig-grid,.rev-grid{grid-template-columns:1fr}
+  .gal{columns:1}
+  .hero-meta{position:static;margin-top:30px}
+  .hero-meta .wrap{padding-bottom:30px}
+  .hero .wrap{padding-top:120px;padding-bottom:30px}
+  .hero{min-height:auto}
+  .story-imgs .badge{width:96px;height:96px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">أذهان<small>ADHHAN</small></div>
+  <ul>
+    <li><a href="#story">القصة</a></li>
+    <li><a href="#signature">المختارات</a></li>
+    <li><a href="#menu">المنيو</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#visit">الزيارة</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="القائمة"><i class="ph ph-list"></i></button>
+</nav>
+
+<div class="mnav" id="mnav">
+  <button class="mclose" id="mclose" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+  <span class="deco">ADHHAN · تبوك</span>
+  <a href="#story">القصة</a>
+  <a href="#signature">المختارات</a>
+  <a href="#menu">المنيو</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#visit">الزيارة</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i class="ph-fill ph-coffee-bean"></i> كافيه مختص · حي مروج الأمير، تبوك</span>
+    <h1>أذهان<span class="sub">ADHHAN CAFE</span></h1>
+    <p class="lead">حيث تصفو الأذهان وتُقرأ الحكايات على مهل — قهوةٌ مُختارة بعناية، وحلويات تُصنع في البيت بيدٍ من حُب، في زاويةٍ هادئة من تبوك.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#menu"><i class="ph ph-book-open-text"></i> تصفّح المنيو</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/%D8%A7%D8%B0%D9%87%D8%A7%D9%86+%D9%83%D8%A7%D9%81%D9%8A%D9%87+%7C+Adhhan+cafe/@28.4393345,36.5571394,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i> الاتجاهات</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="wrap">
+      <div class="it"><i class="ph-fill ph-star"></i> <span class="star">4.4</span> · 209 تقييم</div>
+      <div class="it"><i class="ph ph-clock"></i> 7 صباحًا – 3 فجرًا</div>
+      <div class="it"><i class="ph ph-cookie"></i> حلويات منزلية</div>
+      <div class="it"><i class="ph ph-armchair"></i> ركن قراءة هادئ</div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track">
+    <span>قهوة مختصة V60</span><i class="ph-fill ph-circle"></i>
+    <span>تشيز كيك مدريد</span><i class="ph-fill ph-circle"></i>
+    <span>كوكنت كيك</span><i class="ph-fill ph-circle"></i>
+    <span>لاتيه بستاشيو</span><i class="ph-fill ph-circle"></i>
+    <span>سبانيش لاتيه</span><i class="ph-fill ph-circle"></i>
+    <span>كتب وقراءة</span><i class="ph-fill ph-circle"></i>
+    <span>قهوة مختصة V60</span><i class="ph-fill ph-circle"></i>
+    <span>تشيز كيك مدريد</span><i class="ph-fill ph-circle"></i>
+    <span>كوكنت كيك</span><i class="ph-fill ph-circle"></i>
+    <span>لاتيه بستاشيو</span><i class="ph-fill ph-circle"></i>
+    <span>سبانيش لاتيه</span><i class="ph-fill ph-circle"></i>
+    <span>كتب وقراءة</span><i class="ph-fill ph-circle"></i>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="sec story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-txt rv">
+      <span class="kick">OUR STORY</span>
+      <h2>مكانٌ على مقاس<br>الذهن الصافي</h2>
+      <p>«أذهان» ليست مجرد اسم، بل دعوة. هنا تتقاطع رائحة القهوة الطازجة مع صفحات الكتب المرصوفة على الرفوف، وتتحوّل الزاوية الهادئة إلى متنفّسٍ يفتح النفس — كما وصفها زوّارها.</p>
+      <p>نختار حبوبنا بعناية ونحضّرها بطرق متعددة، من الـ V60 المقطّر إلى الإسبريسو الغني. أما الحلويات فلها حكاية خاصة: تُصنع في البيت بيد والدة صاحب المكان، فتصل إليك بنكهةٍ لا تُشبه غيرها.</p>
+      <div class="sig"><i class="ph ph-coffee"></i> صباحًا أو ليلًا — أذهان مفتوحٌ لأفكارك</div>
+    </div>
+    <div class="story-imgs rv">
+      <img class="a" src="img/interior-reading.jpg" alt="ركن القراءة في أذهان">
+      <img class="b" src="img/books-espresso.jpg" alt="إسبريسو وكتب">
+      <div class="badge"><b>4.4★</b><small>209 REVIEWS</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">WHY ADHHAN</span>
+      <h2>تجربة تُقدّر التفاصيل</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><i class="ph ph-drop-half"></i><h3>قهوة مختصة</h3><p>مقطّر V60، إسبريسو، وحليبيات بنكهات مميزة — محضّرة بإتقان على يد باريستا.</p></div>
+      <div class="feat rv"><i class="ph ph-cake"></i><h3>حلويات منزلية</h3><p>تشيز كيك مدريد، كوكنت كيك، وفرنش توست — تُصنع في البيت بحبٍّ ووصفاتٍ خاصة.</p></div>
+      <div class="feat rv"><i class="ph ph-books"></i><h3>أجواء هادئة</h3><p>كراسي مريحة، رفوف كتب، وموسيقى خافتة — مساحة مثالية للقراءة والتركيز.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec sig-sec" id="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">SIGNATURE</span>
+      <h2>مختارات أذهان</h2>
+      <p>أكثر ما يطلبه زوّارنا — بين فنجانٍ دافئ وقطعة حلى صُنعت بعناية.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/madrid-cheesecake.jpg" alt="تشيز كيك مدريد"></div>
+        <div class="bd"><h3>تشيز مدريد <span class="pr">23 ﷼</span></h3><span class="en">MADRID CHEESECAKE</span><p>تشيز كيك بازكي بوجهٍ ذهبي محروق وقوام كريمي ذائب — نجم الطاولة.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/coconut-crumb.jpg" alt="كوكنت كيك"></div>
+        <div class="bd"><h3>كوكنت كيك <span class="pr">19 ﷼</span></h3><span class="en">COCONUT CAKE</span><p>طبقات ناعمة مغطّاة بجوز الهند، خفيفة ومنعشة مع قهوتك المقطّرة.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/lattes.jpg" alt="سبانيش لاتيه"></div>
+        <div class="bd"><h3>سبانيش لاتيه <span class="pr">17 ﷼</span></h3><span class="en">SPANISH LATTE</span><p>إسبريسو غني مع حليبٍ محلّى بلمسةٍ مخمليّة — حار أو بارد.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">THE MENU</span>
+      <h2>قائمتنا</h2>
+      <p>أسعار موثّقة من قائمة المقهى — السعر الأول للحار والثاني للبارد حين يتوفّران.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="tabs rv">
+      <button class="tab active" data-tab="drip">مقطّر · Drip</button>
+      <button class="tab" data-tab="espresso">إسبريسو · Espresso</button>
+      <button class="tab" data-tab="sweet">حلويات · Sweets</button>
+      <button class="tab" data-tab="cold">باردة · Cold</button>
+    </div>
+
+    <div class="panel active" id="p-drip">
+      <div class="mrow"><span class="nm">V60<span class="en">V60 DRIP</span></span><span class="dots"></span><span class="pr">14<span class="two">/ 15</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">V60 خاص<span class="en">V60 ESPECIALLY</span></span><span class="dots"></span><span class="pr">19<span class="two">/ 20</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">قهوة اليوم<span class="en">COFFEE OF THE DAY</span></span><span class="dots"></span><span class="pr">9<span class="two">/ 10</span> ﷼</span></div>
+    </div>
+
+    <div class="panel" id="p-espresso">
+      <div class="mrow"><span class="nm">إسبريسو<span class="en">ESPRESSO</span></span><span class="dots"></span><span class="pr">9 ﷼</span></div>
+      <div class="mrow"><span class="nm">إسبريسو ميكاتو<span class="en">ESPRESSO MACCHIATO</span></span><span class="dots"></span><span class="pr">12 ﷼</span></div>
+      <div class="mrow"><span class="nm">كورتادو<span class="en">CORTADO</span></span><span class="dots"></span><span class="pr">15 ﷼</span></div>
+      <div class="mrow"><span class="nm">فلات وايت<span class="en">FLAT WHITE</span></span><span class="dots"></span><span class="pr">15 ﷼</span></div>
+      <div class="mrow"><span class="nm">كابتشينو<span class="en">CAPPUCCINO</span></span><span class="dots"></span><span class="pr">16 ﷼</span></div>
+      <div class="mrow"><span class="nm">أمريكانو<span class="en">AMERICANO</span></span><span class="dots"></span><span class="pr">13<span class="two">/ 14</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">لاتيه<span class="en">LATTE</span></span><span class="dots"></span><span class="pr">16<span class="two">/ 17</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">سبانيش لاتيه<span class="en">SPANISH LATTE</span></span><span class="dots"></span><span class="pr">17<span class="two">/ 18</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">كراميل ميكاتو<span class="en">CARAMEL MACCHIATO</span></span><span class="dots"></span><span class="pr">18<span class="two">/ 19</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">بستاشيو لاتيه<span class="en">PISTACHIO LATTE</span></span><span class="dots"></span><span class="pr">19<span class="two">/ 20</span> ﷼</span></div>
+      <div class="mrow"><span class="nm">هوت شوكلت<span class="en">HOT CHOCOLATE</span></span><span class="dots"></span><span class="pr">15 ﷼</span></div>
+    </div>
+
+    <div class="panel" id="p-sweet">
+      <div class="mrow"><span class="nm">تشيز مدريد<span class="en">MADRID CHEESECAKE</span></span><span class="dots"></span><span class="pr">23 ﷼</span></div>
+      <div class="mrow"><span class="nm">كوكنت كيك<span class="en">COCONUT CAKE</span></span><span class="dots"></span><span class="pr">19 ﷼</span></div>
+      <div class="mrow"><span class="nm">فرنش توست<span class="en">FRENCH TOAST</span></span><span class="dots"></span><span class="pr">19 ﷼</span></div>
+      <div class="mrow"><span class="nm">فرنش توست مكس<span class="en">FRENCH TOAST MIX</span></span><span class="dots"></span><span class="pr">22 ﷼</span></div>
+      <div class="mrow"><span class="nm">هني فرنش توست<span class="en">HONEY FRENCH TOAST</span></span><span class="dots"></span><span class="pr">16 ﷼</span></div>
+      <div class="mrow"><span class="nm">بودنق<span class="en">PUDDING</span></span><span class="dots"></span><span class="pr">16 ﷼</span></div>
+    </div>
+
+    <div class="panel" id="p-cold">
+      <div class="mrow"><span class="nm">موهيتو فراولة<span class="en">STRAWBERRY MOJITO</span></span><span class="dots"></span><span class="pr">18 ﷼</span></div>
+      <div class="mrow"><span class="nm">موهيتو توت<span class="en">BERRY MOJITO</span></span><span class="dots"></span><span class="pr">18 ﷼</span></div>
+      <div class="mrow"><span class="nm">كركديه<span class="en">HIBISCUS</span></span><span class="dots"></span><span class="pr">10 ﷼</span></div>
+    </div>
+
+    <div class="menu-note rv">
+      <div class="pill"><span><i class="ph ph-car"></i> سيارة</span><span><i class="ph ph-storefront"></i> جلوس داخلي</span><span><i class="ph ph-moped"></i> توصيل</span></div>
+      <p>قد تختلف الأسعار قليلًا عبر منصات التوصيل. للطلب المباشر يسعدنا استقبالكم في المقهى.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gal-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GALLERY</span>
+      <h2>لمحات من أذهان</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gal rv">
+      <img src="img/outdoor-night.jpg" alt="جلسة خارجية ليلية">
+      <img src="img/redvelvet-cheese.jpg" alt="ريد فلفت وتشيز كيك">
+      <img src="img/storefront.jpg" alt="واجهة أذهان">
+      <img src="img/tables-espresso.jpg" alt="طاولات وإسبريسو">
+      <img src="img/caramel-dessert.jpg" alt="حلى كراميل">
+      <img src="img/interior-hall.jpg" alt="صالة المقهى">
+      <img src="img/tray-trio.jpg" alt="صينية تقديم">
+      <img src="img/bar.jpg" alt="ركن الباريستا">
+      <img src="img/patio.jpg" alt="جلسة خارجية">
+      <img src="img/desserts.jpg" alt="تشكيلة حلويات">
+      <img src="img/coffee-top.jpg" alt="قهوة من الأعلى">
+      <img src="img/tray-cake.jpg" alt="قهوة وكيك">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec rev-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GUESTS SAY</span>
+      <h2>كلمات زوّارنا</h2>
+      <p>مقتطفات حقيقية من تقييمات أذهان على خرائط جوجل.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>أنا من زبائن هذا الكوفي الرائع، أنصح وبشدّة — إسبريسو رهيب! والكاشير وقت الظهر محترم وإنسان راقٍ جدًا.</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> N O</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>الكوفي والحلى بأنواعه لذيذ ماشاء الله، والأحلى أن والدته هي من تُعدّ الحلويات — تسلم يدها! ذوقوا تشيز كيك المدريد والكوكنت كيك 🤍</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> AT · Local Guide</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>هذي ثاني مرة أجي إذهان، جميل جدًا — جيته بالصبح والليل، الحلا والقهوة طعمهم لذيذ، والمكان حلو ومريح ويفتح النفس 🤍</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> زائر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <span class="kick">VISIT US</span>
+      <h2>تفضّل بزيارتنا</h2>
+      <div class="vrow"><i class="ph ph-map-pin"></i><div><b>الموقع</b><span>حي مروج الأمير، شارع أبي بكر الصديق، تبوك 47315</span></div></div>
+      <div class="vrow"><i class="ph ph-clock"></i><div><b>ساعات العمل</b><span>يوميًا · 7:00 صباحًا – 3:00 فجرًا</span></div></div>
+      <div class="vrow"><i class="ph ph-phone"></i><div><b>الهاتف</b><span dir="ltr">055 909 5747</span></div></div>
+      <div class="vrow"><i class="ph ph-navigation-arrow"></i><div><b>الرمز البريدي للموقع</b><span dir="ltr">CHQ4+PV Tabuk</span></div></div>
+      <div class="visit-cta">
+        <a class="btn btn-gold" href="tel:+966559095747"><i class="ph ph-phone-call"></i> اتصل بنا</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/place/%D8%A7%D8%B0%D9%87%D8%A7%D9%86+%D9%83%D8%A7%D9%81%D9%8A%D9%87+%7C+Adhhan+cafe/@28.4393345,36.5571394,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin-line"></i> افتح الخريطة</a>
+      </div>
+    </div>
+    <div class="map-card rv">
+      <iframe src="https://www.google.com/maps?q=28.4393345,36.5571394&z=16&output=embed" loading="lazy" title="موقع أذهان كافيه"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">أذهان<small>ADHHAN CAFE · TABUK</small></div>
+    <div class="fsoc">
+      <a href="tel:+966559095747" aria-label="اتصال"><i class="ph ph-phone"></i></a>
+      <a href="https://www.google.com/maps/place/%D8%A7%D8%B0%D9%87%D8%A7%D9%86+%D9%83%D8%A7%D9%81%D9%8A%D9%87+%7C+Adhhan+cafe/@28.4393345,36.5571394,17z" target="_blank" rel="noopener" aria-label="الخريطة"><i class="ph ph-map-pin"></i></a>
+    </div>
+    <p style="color:#b3b29c;font-size:.95rem">حيث تصفو الأذهان · صباحًا ومساءً</p>
+    <div class="fcopy">© 2026 أذهان كافيه — تبوك · <span class="en">Adhhan Cafe</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button class="x" id="lbx"><i class="ph ph-x"></i></button><img id="lbimg" src="" alt=""></div>
+
+<script>
+const mnav=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>{mnav.classList.add('open');document.body.style.overflow='hidden'};
+const closeM=()=>{mnav.classList.remove('open');document.body.style.overflow=''};
+document.getElementById('mclose').onclick=closeM;
+document.querySelectorAll('#mnav a:not([href^="#"])').forEach(a=>a.addEventListener('click',closeM));
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('p-'+t.dataset.tab).classList.add('active');
+}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href')); if(!t)return; e.preventDefault();
+  const wasOpen=mnav.classList.contains('open'); closeM();
+  const go=()=>scrollTo({top:t.getBoundingClientRect().top+scrollY-66,behavior:'smooth'});
+  wasOpen?setTimeout(go,80):go();
+}));
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.gal img').forEach(im=>im.addEventListener('click',()=>{lbimg.src=im.src;lb.classList.add('open')}));
+const closeLb=()=>lb.classList.remove('open');
+document.getElementById('lbx').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.boxShadow=scrollY>40?'0 8px 30px -16px rgba(42,42,34,.4)':'none'});
+</script>
+</body>
+</html>
